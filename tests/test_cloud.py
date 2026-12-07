@@ -24,7 +24,7 @@ from tests.test_recruiting import CRITERIA, ScreeningAI
 from tests.test_resume import make_pdf
 from tests.test_tenant_isolation import OWNER
 
-MEET = "https://meet.google.com/abc-defg-hij"
+MEET = "https://meet.google.com/qhv-rnzw-ktp"
 RECRUITER = {"X-Forwarded-For": "198.51.100.7", "X-Forwarded-Proto": "https"}  # the recruiter's desktop app, via the proxy
 CAREERS = {"X-Forwarded-For": "203.0.113.20", "X-Forwarded-Proto": "https"}  # a careers site's server
 MEETSTREAM = {"X-Forwarded-For": "34.230.88.153", "X-Forwarded-Proto": "https"}  # MeetStream's callbacks

@@ -27,11 +27,11 @@ def test_a_human_led_interview_waits_for_the_time_the_team_arranges(settings):
         # The recruiter arranges the time (Run the interview, on the interview page): the link then opens at it.
         when = utcnow() + timedelta(minutes=5)
         launched = c.post(f"/api/interviews/{interview.id}/launch", json={
-            "meeting_link": "https://meet.google.com/abc-defg-hij", "consent_attested": True, "mode": "analyst",
+            "meeting_link": "https://meet.google.com/qhv-rnzw-ktp", "consent_attested": True, "mode": "analyst",
             "scheduled_at": when.isoformat()})
         assert launched.status_code == 200 and launched.json()["session_id"] is None
         joined = d.post(f"/api/public/interview/{token}/start", json={"acknowledged": True}, headers=TUNNEL).json()
-        assert joined["state"] == "ready_to_join" and joined["meeting_link"] == "https://meet.google.com/abc-defg-hij"
+        assert joined["state"] == "ready_to_join" and joined["meeting_link"] == "https://meet.google.com/qhv-rnzw-ktp"
         assert app.state.manager.live == {}  # the scheduler sends the silent assistant at the time
     finally:
         c.__exit__(None, None, None)

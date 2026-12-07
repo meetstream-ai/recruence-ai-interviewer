@@ -7,7 +7,7 @@ import meetstream
 from app.llm.base import EvaluationInput, InterviewAI, LLMError
 from app.models import CompetencyScore, GeneratedPlan, InterviewSetup, LLMEvaluation
 
-MEET_LINK = "https://meet.google.com/abc-defg-hij"
+MEET_LINK = "https://meet.google.com/qhv-rnzw-ktp"
 
 
 class FakeBots:

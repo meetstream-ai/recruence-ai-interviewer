@@ -85,7 +85,7 @@ def test_the_recruiter_cannot_book_over_another_interview_in_the_room(settings):
     app = create_app(settings=settings, store=Store(settings.database), ai=OfflineAI(), meetstream_client_factory=FakeMeetStream, run_loops=False)
     with TestClient(app) as c:
         first, second, third = ready_interview_id(c), ready_interview_id(c), ready_interview_id(c)
-        room = "https://meet.google.com/abc-defg-hij"
+        room = "https://meet.google.com/qhv-rnzw-ktp"
         at = (utcnow() + timedelta(days=1)).replace(microsecond=0)
         body = {"meeting_link": room, "consent_attested": True, "scheduled_at": at.isoformat()}
         assert c.post(f"/api/interviews/{first}/launch", json=body).status_code == 200

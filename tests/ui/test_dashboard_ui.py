@@ -28,7 +28,7 @@ from tests.fakes import FakeMeetStream  # noqa: E402
 
 REQUIRED = os.environ.get("RECRUENCE_UI_REQUIRED") == "1"
 OWNER = {"name": "Uma Owner", "email": "uma@example.com", "password": "ui-owner-password-1"}
-ROOM = "https://meet.google.com/abc-defg-hij"
+ROOM = "https://meet.google.com/qhv-rnzw-ktp"
 
 
 def _free_port() -> int:
@@ -331,7 +331,7 @@ def test_the_calendar_picker_warns_when_meetstreams_copy_is_outdated(settings, b
     from tests.test_resume import make_pdf
     now = datetime.now(timezone.utc)
     meeting = {"id": "evt_1", "start_time": (now + timedelta(days=1)).isoformat(), "end_time": None, "is_deleted": False,
-               "meeting_url": "https://meet.google.com/abc-defg-hij", "raw": {"summary": "Interview: AI Engineer"},
+               "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "raw": {"summary": "Interview: AI Engineer"},
                "updated_at": (now - timedelta(days=18)).isoformat()}
 
     refresh_error = "Failed to fetch calendar events: Failed to refresh token: 400 Client Error: Bad Request for url: https://oauth2.googleapis.com/token"

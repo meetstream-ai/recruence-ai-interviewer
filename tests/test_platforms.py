@@ -6,12 +6,12 @@ from app.meeting.platforms import GOOGLE_MEET, TEAMS, ZOOM, UnsupportedMeetingLi
 @pytest.mark.parametrize(
     "link, platform",
     [
-        ("https://meet.google.com/abc-defg-hij", GOOGLE_MEET),
+        ("https://meet.google.com/qhv-rnzw-ktp", GOOGLE_MEET),
         ("https://us02web.zoom.us/j/81234567890?pwd=abc", ZOOM),
         ("https://zoom.us/j/81234567890", ZOOM),
         ("https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc", TEAMS),
         ("https://teams.live.com/meet/9876543210", TEAMS),
-        ("  https://meet.google.com/abc-defg-hij  ", GOOGLE_MEET),
+        ("  https://meet.google.com/qhv-rnzw-ktp  ", GOOGLE_MEET),
     ],
 )
 def test_supported_links(link, platform):
@@ -21,8 +21,8 @@ def test_supported_links(link, platform):
 @pytest.mark.parametrize(
     "link, reason",
     [
-        ("http://meet.google.com/abc-defg-hij", "https"),
-        ("meet.google.com/abc-defg-hij", "full meeting link"),
+        ("http://meet.google.com/qhv-rnzw-ktp", "https"),
+        ("meet.google.com/qhv-rnzw-ktp", "full meeting link"),
         ("https://meet.google.com/lookup/abc", "/lookup/"),
         ("https://meet.google.com/", "no meeting code"),
         ("https://g.co/meet/abc", "g.co"),

@@ -1188,7 +1188,7 @@ async function renderRoleSetup(id, step = "questions") {
     body = [card("Who leads the interview?", null, el("div", { class: "mode-cards" }, ai.node, human.node), formatBox, chatBox, error), setupFooter(backBtn, next)];
   } else if (step === "settings") {
     const human = (h.options || {}).mode === "analyst";
-    const room = el("input", { type: "url", value: h.meeting_link, placeholder: "https://meet.google.com/abc-defg-hij", "aria-label": "Meeting link" });
+    const room = el("input", { type: "url", value: h.meeting_link, placeholder: "https://meet.google.com/qhv-rnzw-ktp", "aria-label": "Meeting link" });
     const days = el("input", { type: "number", min: 1, max: 60, value: h.invitation_days, "aria-label": "Days" });
     const pass = el("input", { type: "number", min: 0, max: 100, value: h.passing_score, "aria-label": "Pass mark out of 100" });
     const deadline = timePicker({ label: "Application deadline", optional: true, emptyText: "No deadline." });
@@ -3001,7 +3001,7 @@ function launchPanel(i, locked) {
     panel.append(notice("warn", `Live meetings are not configured: ${health.meetstream.reason}.`));
     return panel;
   }
-  const link = el("input", { type: "url", placeholder: "https://meet.google.com/abc-defg-hij", value: i.meeting_link || "" });
+  const link = el("input", { type: "url", placeholder: "https://meet.google.com/qhv-rnzw-ktp", value: i.meeting_link || "" });
   const hint = el("p", { class: "muted small flush" });
   // One card per supported platform; the one the link points to lights up.
   const cards = [["Google Meet", "video"], ["Zoom", "chat"], ["Microsoft Teams", "team"]].map(([name, ico]) => {
@@ -3162,7 +3162,7 @@ function formatPanel(i, locked, onSaved) {
 // The written notice before the call: preview the invitation, then send it (or copy it into your own email).
 function invitationPanel(i) {
   const emailOn = health.email && health.email.enabled;
-  const link = el("input", { type: "url", value: i.meeting_link || "", placeholder: "https://meet.google.com/abc-defg-hij", "aria-label": "Meeting link for the invitation" });
+  const link = el("input", { type: "url", value: i.meeting_link || "", placeholder: "https://meet.google.com/qhv-rnzw-ktp", "aria-label": "Meeting link for the invitation" });
   const when = timePicker({ label: "Interview time", optional: true, emptyText: "No time in the email: it says \u201cat the agreed time\u201d." });
   if (i.scheduled_at) when.set(i.scheduled_at);
   const out = el("div", { class: "stack" });
@@ -3397,7 +3397,7 @@ function cancelButton(i) {
 // Where the interview takes place (app/meetings.py): the role's shared room, or a meeting made for this candidate.
 // Candidates never get this link by email: their interview link shows it after the emailed code.
 function meetingPanel(i, m) {
-  const url = el("input", { type: "url", maxlength: 2000, placeholder: "https://meet.google.com/abc-defg-hij", value: m.own ? m.own.url : "", "aria-label": "This candidate's meeting link" });
+  const url = el("input", { type: "url", maxlength: 2000, placeholder: "https://meet.google.com/qhv-rnzw-ktp", value: m.own ? m.own.url : "", "aria-label": "This candidate's meeting link" });
   const save = el("button", { class: "btn small primary", type: "button", onclick: async () => {
     const done = busy(save, "Saving…");
     try { await api(`/api/interviews/${i.id}/meeting`, { method: "PUT", body: { url: url.value.trim() } }); toast("This candidate has their own meeting now.", "good"); route(); } catch (err) { toast(err.message); done(); }

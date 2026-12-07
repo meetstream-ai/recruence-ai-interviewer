@@ -16,7 +16,7 @@ from tests.fakes import FakeMeetStream
 NOW = datetime(2026, 11, 2, 9, 0, tzinfo=timezone.utc)
 
 
-def event(start, link="https://meet.google.com/abc-defg-hij", title="Interview: Backend", **extra):
+def event(start, link="https://meet.google.com/qhv-rnzw-ktp", title="Interview: Backend", **extra):
     return {"id": f"evt_{start}", "start_time": start, "end_time": None, "meeting_url": link, "is_deleted": False,
             "raw": {"summary": title, "attendees": [{"email": "someone@example.com"}]}, **extra}
 
